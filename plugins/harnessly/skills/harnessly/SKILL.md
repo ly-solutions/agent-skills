@@ -60,6 +60,7 @@ it — the MCP tool `widget_create` or the command, one core behind both:
 harnessly widget create limits-forecast --title "Прогноз лимитов" --sources limits \
   --smart "Хватит ли лимита до конца дня? Одной строкой." --every 30
 harnessly widget create load --title "Нагрузка" --sources machine --refresh 60      # only draws the data
+harnessly widget create deploy --title "Выкат" --tree @card.json   # a card of the design's primitives (best; skill widgets)
 harnessly widget create pomodoro --title "Помидор" --html @w.html --css @w.css --js @w.js   # your own page
 harnessly widget update limits-forecast --every 15      # only what is given changes
 harnessly widget list --side
