@@ -37,6 +37,10 @@ would read it. Pick the finale by what you need from the person, then the primit
 | **не получилось** — failed, with what was tried | `notice` tone danger, `steps` of what was tried | `reply` «попробуй иначе», `open` the log |
 | **в фоне** — work goes on after the turn | `stages` with live `eta`, `preview` log | `reply` «остановить» |
 
+- **A card or `notice_ask`.** A question you wait for *inside* the turn (a minute or two, the work goes on with the
+  answer) is `notice_ask` (or AskUserQuestion). A choice the person may answer later — after the turn, by a deadline,
+  «карточкой в чате» — is a card: it stays in the chat, its keys answer as the person, its `silence` says what happens
+  meanwhile. Then end the turn; do not wait in it.
 - **«Что при молчании».** Every card that asks something says what you will do if the person says nothing: a `silence`
   node, «Через 2 ч напомню», «Если не ответишь до 18:00 — отправлю как есть» with its `at` time. Never a question that
   waits forever; never act on silence for anything that spends money, sends to people or deletes.
