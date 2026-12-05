@@ -54,35 +54,49 @@ is never done here; it goes through a card the person confirms.
 
 ## The text of the feed
 
-First sentence: what happened and who, in plain words, with the source. Then why it matters and one concrete action
-with a matching card in `--result`. Name the service and its impact. Keep PVC names, units and connection IDs in the
-details. For a CRM task use an issue card and say explicitly if the assignee could not be confirmed. For a failure
-without measurements use an alert card with the source link when available. Choose `--area work|life` by subject.
-Use Moscow time. The hub adds «Откуда: [source](link) · time» when the event supplies a link.
+The person reads a line in five seconds. `--summary` is one or two short sentences (up to 280 characters): what
+happened and why it matters to the person. One essence, not a retelling of the thread.
+
+- **Say what happened, plainly, and who waits.** «Олег ждёт итог по рассылке, ты обещал до вечера.» Not the history
+  of the chat, not what Metis read on the way, not «Перед ним бот записал…». What you checked goes to `--body`.
+- **Do not guess.** If Metis could not read an attachment (a photo, a voice note, a file), it says only what is there:
+  «Макс прислал фото в чат «Проект x Студия» с подписью «Деньги без билетов».» and gives the action «Открой фото в чате».
+  No «возможно», «похоже», «вероятно», «не подтверждён», «не читается».
+- **One action, only in `--action`**, a verb to the person: «Ответь Олегу», «Открой фото в чате». Never repeat it in
+  `--summary`. With a draft answer (`--result` kind message) the draft's «Отправить» is the main button.
+- **Name the source** in `--source-name`: what the person recognises — the chat's title («Студия x Олег»), the
+  sender, the task key, the alert. The hub shows «Откуда: <name> · <time>» in Moscow time with the link under the line.
+- **No time of the event in the text**: the hub shows the source's time. Tools give times in UTC (`Z`); a deadline you
+  do mention is converted (+3 h) and written «в 18:00» or «4 дек, 18:00», never with «МСК» or «UTC».
+- **A card only when it adds something**: a draft answer, a task, a metric with numbers, a document, a ticket. Never a
+  card that repeats the line. No card is fine.
+- `--area work|life` always. Name the service and its impact; keep PVC names, units and connection IDs in `--body`.
+
+Also:
 
 - A service reconciliation that moves an assigned tracker task back to New is quiet. Start a coding chat only on a
   fresh engineering assignment, after verifying the task is ready.
-- When reading a Grafana batch, inspect each annotation. Surface a confirmed backup failure as one alert with an
+- When reading a Grafana batch, inspect each annotation. Surface a confirmed backup failure as one item with an
   action. An ordinary batch of deployment or recovery markers is quiet.
 - Show a newly published scheduled result once with its document card and «Открыть документ». Use the existing URL.
   A repeat with no new result is quiet.
 
 ## Checked feed reports
 
-When the worker prompt calls for a checked feed report, use one catalog card or a widget tree that passes
-`harnessly widget check`. Put the common action in a single `--action` flag. The hub renders it and the source under the
-summary. The event may already supply the source and time. Supply missing fields as `--source HTTPS_URL` and
-`--source-at RFC3339`. If the report is refused, correct the listed findings and call `harnessly dot report` again.
-The response says how many corrections remain. Once none remains, end the run quietly.
+When the worker prompt calls for a checked feed report, pass the action in a single `--action` flag and the source name
+in `--source-name`. The event may already supply the link and time; supply missing ones as `--source HTTPS_URL` and
+`--source-at RFC3339`. A card, when there is one, passes `harnessly widget check`. If the report is refused, correct the
+listed findings and call `harnessly dot report` again. The response says how many corrections remain. Once none
+remains, end the run quietly.
 
 | Field | Poor | Good |
 | --- | --- | --- |
-| First line | «PVC postgres-data-auth: BackoffLimitExceeded, restic» | «Диск базы входа почти полон. Из-за этого может остановиться вход.» |
-| Source and time | «По логам вчера вечером» | `--source https://monitor.example.com/db --source-at 2026-12-04T21:07:00Z`. The hub shows «5 дек, 00:07». |
-| One action | `--action "Проверь диск и освободи место"` | `--action "Проверь свободное место на диске базы входа"` |
-| Area | leaving the flag empty | `--area work` for operations, `--area life` for a personal item |
-| Quiet and a card | `--outcome quiet --result …` for a new digest | Show the new document with its card and «Открой дайджест». Use `--outcome quiet` without a card when nothing changed. |
-| Card | an alert block with invented properties | `{"type":"alert","version":1,"props":{"title":"Диск базы входа почти полон"}}` |
+| First line | «В групповом чате Макс прислал фото… Перед ним бот записал запрос возврата… Фото не читается, поэтому смысл не подтверждён: возможно…» | «Макс прислал фото с подписью «Деньги без билетов» в чат «Проект x Студия»; рядом запрос возврата 1 500 ₽ по заказу 7f3a91c2.» |
+| First line | «PVC postgres-data-auth: BackoffLimitExceeded, restic» | «Диск базы входа почти полон: может остановиться вход.» |
+| Source | «По логам вчера вечером», a bare «источник» | `--source-name "Студия x Олег" --source https://t.me/c/1/2 --source-at 2026-12-05T13:39:00Z`; the hub shows «Откуда: Студия x Олег · 5 дек, 16:39». |
+| Time | «в чате с 13:39 МСК» (a UTC time called Moscow) | no event time in the text |
+| One action | `--action "Проверь диск и освободи место"` | `--action "Открой фото в чате"` |
+| Card | an alert that repeats the line | a draft answer, or no card |
 
 Keep resource names like `conn_…`, `postgres-data-…`, unit names ending in `.service`, `pod`, `PVC`,
 `Argo CD` IDs, `BackoffLimitExceeded`, `restic` and machine connection slugs out of the first line. Put details in
