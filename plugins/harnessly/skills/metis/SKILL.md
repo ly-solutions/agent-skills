@@ -46,9 +46,18 @@ is never done here; it goes through a card the person confirms.
 
 ## The text of the feed
 
-First sentence: what happened and who, in plain words, with the source. Then why it matters. Then one action for the
-person, or «От тебя ничего не нужно: …». Moscow time. No service jargon in the summary (pods, units, connection ids);
-task keys are fine. The hub adds «Откуда: [source](link) · time».
+First sentence: what happened and who, in plain words, with the source. Then why it matters and one concrete action
+with a matching card in `--result`. Name the service and its impact. Keep PVC names, units and connection IDs in the
+details. For a CRM task use an issue card and say explicitly if the assignee could not be confirmed. For a failure
+without measurements use an alert card with the source link when available. Choose `--area work|life` by subject.
+Use Moscow time. The hub adds «Откуда: [source](link) · time» when the event supplies a link.
+
+- A service reconciliation that moves an assigned tracker task back to New is quiet. Start a coding chat only on a
+  fresh engineering assignment, after verifying the task is ready.
+- When reading a Grafana batch, inspect each annotation. Surface a confirmed backup failure as one alert with an
+  action. An ordinary batch of deployment or recovery markers is quiet.
+- Show a newly published scheduled result once with its document card and «Открыть документ». Use the existing URL.
+  A repeat with no new result is quiet.
 
 ## The person's own request: routine, trigger, question, or already done
 
@@ -60,7 +69,8 @@ to Metis, not the recipe of one connection. The run is a `user_reply` whose cont
   (not cron, not /loop), times in Moscow. Times one cron cannot say (Monday 19:00 and Friday 09:00) are one routine each,
   with the same brief. The brief is for an agent that does not see this chat: what to gather, for whom, in what form, what
   counts as «what to look at», and it names every system the answer needs (the lakehouse, PostHog, Grafana, the CRM, the
-  tracker, the logs). Do not check the connections first and do not ask what is connected: the routine's agent opens them.
+  tracker, the logs). For a digest covering financial and technical or product metrics, name the lakehouse for finance
+  and at least one separate source such as Grafana or PostHog in every routine prompt. Do not check the connections first and do not ask what is connected: the routine's agent opens them.
 - **An event to wait for** («скажи, когда…») → `trigger_add` (a ready preset, else a draft) or `watch_add`. The lakehouse
   holds data, not events: only a routine reads it, never a trigger.
 - **Unclear which, or the main thing is missing** (when, what) → one short question in the thread; make nothing.
