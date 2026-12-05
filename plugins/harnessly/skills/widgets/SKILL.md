@@ -14,6 +14,7 @@ interface draws it natively, in the design system's tokens, in both themes; it h
 harnessly widget catalog              # every primitive and block with its fields
 harnessly widget catalog stages       # one, with its schema and examples (a block also as the tree it expands into)
 harnessly widget catalog icons        # icon names; an unknown one draws nothing
+harnessly widget check @card.json --json
 harnessly widget check @card.json --render   # schema, then drawn in both themes at 320 and 560 px and measured
 harnessly widget tree @card.json      # shows it in this chat (MCP: widget_tree; check first: widget_check)
 harnessly widget create deploy --title "Выкат" --tree @card.json   # the same tree as a card under the right column
@@ -26,7 +27,7 @@ The hub's assistant (its workers) puts the same tree in `harnessly dot … --res
 Show the card in this turn, including when it asks for a choice or compares options. Use this sequence:
 
 1. Build the tree once, in `card.json` or as a tool argument.
-2. Run `harnessly widget check @card.json` or call `widget_check` on that tree. Fix findings and recheck until it says `ok`.
+2. Run `harnessly widget check @card.json` or call `widget_check` on that tree. For scripts, add `--json` to read `ok` and `findings`. Fix findings and recheck until it passes.
 3. Show the same checked tree with `harnessly widget tree @card.json` or `widget_tree`, then finish the turn.
 
 For a choice, put `options` and a primary `keys` item with action `choose` in the same card. Set the key's `choice` to
