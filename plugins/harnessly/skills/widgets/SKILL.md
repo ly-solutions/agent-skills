@@ -21,6 +21,20 @@ harnessly widget create deploy --title "Выкат" --tree @card.json   # the sa
 
 The hub's assistant (its workers) puts the same tree in `harnessly dot … --result` as `{"kind":"tree","tree":{…}}`.
 
+## When the person asks for a card in chat
+
+Show the card in this turn, including when it asks for a choice or compares options. Use this sequence:
+
+1. Build the tree once, in `card.json` or as a tool argument.
+2. Run `harnessly widget check @card.json` or call `widget_check` on that tree. Fix findings and recheck until it says `ok`.
+3. Show the same checked tree with `harnessly widget tree @card.json` or `widget_tree`, then finish the turn.
+
+For a choice, put `options` and a primary `keys` item with action `choose` in the same card. Set the key's `choice` to
+the options' `id`, and include a `silence` node saying what happens without an answer. For a comparison, use
+`harnessly widget catalog compare` and its `compare` block with `choose: true`, or a `table` with selection keys.
+Include the recommendation and its reason when asked. Treat the card as the question. `AskUserQuestion` and `notice_ask`
+are for answers needed before the current turn can continue.
+
 ## When a card, and which
 
 Most turns end in text. A card earns its place when the person will **act** on it or **see** something faster than they
@@ -61,7 +75,7 @@ would read it. Pick the finale by what you need from the person, then the primit
 ## Build, check, show
 
 1. Write the tree to a file (`card.json`). Start from the example closest to it: `harnessly widget catalog <type>`.
-2. `harnessly widget check @card.json --render`. «ok» — go on. Otherwise one line per finding, `Wxxx path: what` —
+2. `harnessly widget check @card.json`. Add `--render` when a browser is available to measure the layout. «ok» — go on. Otherwise one line per finding, `Wxxx path: what` —
    fix exactly that and check again. **At most three rounds**: still failing, give up the card and end the turn in
    plain text (say nothing about the card).
 3. Show it: `harnessly widget tree @card.json` in the chat, `--tree` for a side card, `--result` for the hub's feed.
