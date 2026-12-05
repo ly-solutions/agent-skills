@@ -1,6 +1,6 @@
 ---
 name: metis
-description: How Metis (the hub's assistant, «Дот») handles an event of the feed in two steps — a quick sorting (does it matter, who waits, can Metis help, importance 1–5 with why) and, only for what passes the bar, a work step with the whole environment that looks for context and links in other chats and data. Use in a hidden Metis run (a `harnessly dot report` is expected), when sorting an event, judging its importance, deciding to stay quiet, or writing the feed text.
+description: How Metis (the hub's assistant, «Дот») handles an event of the feed in two steps — a quick sorting (does it matter, who waits, can Metis help, importance 1–5 with why) and, only for what passes the bar, a work step with the whole environment that looks for context and links in other chats and data. Use in a hidden Metis run (a `harnessly dot report` is expected), when sorting an event, judging its importance, deciding to stay quiet, or writing the feed text. Also for the person's own request (an own item of the «Можно следить» card, a message to Metis): a routine, a trigger, one question, or «уже слежу».
 ---
 
 # Metis: sort first, work second
@@ -49,6 +49,27 @@ is never done here; it goes through a card the person confirms.
 First sentence: what happened and who, in plain words, with the source. Then why it matters. Then one action for the
 person, or «От тебя ничего не нужно: …». Moscow time. No service jargon in the summary (pods, units, connection ids);
 task keys are fine. The hub adds «Откуда: [source](link) · time».
+
+## The person's own request: routine, trigger, question, or already done
+
+A wish the person writes as their own item of the «Можно следить» card («Своё»), or as a message to Metis, is a request
+to Metis, not the recipe of one connection. The run is a `user_reply` whose context starts with «Свой пункт карточки
+слежки». Decide what it is, then do it:
+
+- **A schedule, digest, report or reminder** («каждый понедельник», «по пятницам утром») → a routine with `routine_create`
+  (not cron, not /loop), times in Moscow. Times one cron cannot say (Monday 19:00 and Friday 09:00) are one routine each,
+  with the same brief. The brief is for an agent that does not see this chat: what to gather, for whom, in what form, what
+  counts as «what to look at», and it names every system the answer needs (the lakehouse, PostHog, Grafana, the CRM, the
+  tracker, the logs). Do not check the connections first and do not ask what is connected: the routine's agent opens them.
+- **An event to wait for** («скажи, когда…») → `trigger_add` (a ready preset, else a draft) or `watch_add`. The lakehouse
+  holds data, not events: only a routine reads it, never a trigger.
+- **Unclear which, or the main thing is missing** (when, what) → one short question in the thread; make nothing.
+- **Already watched** (the context lists the polls, triggers and routines) → say «уже слежу»; make nothing second.
+
+Answer in one or two lines: what was made, when it fires in words, where the result goes. Do not use `--outcome quiet`,
+the person waits. The hub adds a «Изменить расписание» button for each routine made in the run. The rule is in the
+workspace prompt (`routinesPromptText`) and in the run's prompt (`customWatchRules` in `internal/hub/dot/watch_selection.go`);
+the evals are `metis-own-item-*` (digest, event, vague, multisystem, personal, already).
 
 ## Examples
 
