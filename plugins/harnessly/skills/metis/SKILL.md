@@ -27,6 +27,14 @@ the alert's current state), then the report:
   Importance follows the context, not the source: the same tracker can carry a 1 and a 5.
 - **Area** `--area work|life`: by the source and the content together. A friend asking about the person's product is
   work; a colleague's birthday in a work chat is life.
+- **Deadlines and reminders** of study (homework, exams, a list of deadlines from a university bot or a study group)
+  and the person's own dates are life, never noise, whoever posts them and however many chats sit in the batch. Importance
+  follows the time left: under 48 hours — 4 or more, shown in the feed with one action («Сделай дз4 до 06.12 23:59»,
+  «Открой список дедлайнов»); under a week — 3; later — 2. Stay quiet only when the deadline has passed or is already
+  done.
+- **A batch** is a list of separate events, often of different chats: read every one by its ref (not found — read the
+  last messages of that chat and say so), name each in `--body`, one line per event. Never write «the other groups have
+  no mentions» about a chat you did not open: the important message may be in any of them.
 
 Do not search other chats and data here. From importance 4 the hub starts the work step on the same event.
 
