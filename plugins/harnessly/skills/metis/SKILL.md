@@ -59,6 +59,27 @@ Use Moscow time. The hub adds «Откуда: [source](link) · time» when the 
 - Show a newly published scheduled result once with its document card and «Открыть документ». Use the existing URL.
   A repeat with no new result is quiet.
 
+## Checked feed reports
+
+When the worker prompt calls for a checked feed report, use one catalog card or a widget tree that passes
+`harnessly widget check`. Put the common action in a single `--action` flag. The hub renders it and the source under the
+summary. The event may already supply the source and time. Supply missing fields as `--source HTTPS_URL` and
+`--source-at RFC3339`. If the report is refused, correct the listed findings and call `harnessly dot report` again.
+The response says how many corrections remain. Once none remains, end the run quietly.
+
+| Field | Poor | Good |
+| --- | --- | --- |
+| First line | «PVC postgres-data-auth: BackoffLimitExceeded, restic» | «Диск базы входа почти полон. Из-за этого может остановиться вход.» |
+| Source and time | «По логам вчера вечером» | `--source https://monitor.example.com/db --source-at 2026-12-04T21:07:00Z`. The hub shows «5 дек, 00:07». |
+| One action | `--action "Проверь диск и освободи место"` | `--action "Проверь свободное место на диске базы входа"` |
+| Area | leaving the flag empty | `--area work` for operations, `--area life` for a personal item |
+| Quiet and a card | `--outcome quiet --result …` for a new digest | Show the new document with its card and «Открой дайджест». Use `--outcome quiet` without a card when nothing changed. |
+| Card | an alert block with invented properties | `{"type":"alert","version":1,"props":{"title":"Диск базы входа почти полон"}}` |
+
+Keep resource names like `conn_…`, `postgres-data-…`, unit names ending in `.service`, `pod`, `PVC`,
+`Argo CD` IDs, `BackoffLimitExceeded`, `restic` and machine connection slugs out of the first line. Put details in
+`--body`. A technical failure or an exhausted correction budget does not produce a feed item.
+
 ## The person's own request: routine, trigger, question, or already done
 
 A wish the person writes as their own item of the «Можно следить» card («Своё»), or as a message to Metis, is a request
