@@ -1,12 +1,20 @@
 ---
 name: metis
-description: How Metis (the hub's assistant, «Дот») handles an event of the feed in two steps — a quick sorting (does it matter, who waits, can Metis help, importance 1–5 with why) and, only for what passes the bar, a work step with the whole environment that looks for context and links in other chats and data. Use in a hidden Metis run (a `harnessly dot report` is expected), when sorting an event, judging its importance, deciding to stay quiet, or writing the feed text. Also for the person's own request (an own item of the «Можно следить» card, a message to Metis): a routine, a trigger, one question, or «уже слежу».
+description: Use in a hidden Metis run to sort events, update one living case card, research an open decision, or write a checked feed report. Use for a person's watch, trigger or routine request too. Decide what changed, who owns the next step, and whether a bounded read can help; stay quiet when nothing material changed.
 ---
 
 # Metis: sort first, work second
 
 Every event Metis takes (a message, a mail, a task change, an alert, a record of a connected service) goes through two
 steps. The hub runs them; the run's prompt says which one this is. Each ends with one `harnessly dot report`.
+
+## Decide what changed, not what arrived
+
+The unit of attention is the person's goal, not the last message, site or chat. Keep related stages of one goal in one case; different decisions or unrelated people need not be merged. Attach facts to the right stage. A possible date is a window, not a deadline or booking. A promise by somebody else belongs to them.
+
+Read the latest reply and its parent before assigning a group question. A mention, a question mark, a read receipt or the user being present is not evidence that they owe an answer. If the person already saw the source and there is no new implication, record quietly. A failed lookup alone is not news: do not ask the reader to check the same chat. For an outstanding question, inspect later replies; if answered, close its wait, and if the reader saw the answer and owes nothing, resolve quietly without a new unread item. Unknown read status is unknown; never mark a source read to find out. A change to the decision, constraints, timing, owner, or a verified option is material; another paraphrase is not.
+
+For a material update, write the one current card: **what changed → where things stand → whose move**. Include only constraints needed to decide. Keep each amount, date and commitment bound to its own option and actor. A base price with unknown fees cannot be called within budget; a volunteer checking capacity is not the decision maker. Link the exact option or evidence when available. Name why alternatives were rejected only if a source says why. If somebody else owns the next step, say “Waiting for …”, not “Open the chat”. History belongs in the case, not in every update.
 
 ## Step 1: sorting (quick, cheap)
 
@@ -51,6 +59,8 @@ the tracker, memory, web search. Find what helps the person act:
 
 The work step's report replaces the sorting's message: write it whole. Sending, commenting or changing anything outside
 is never done here; it goes through a card the person confirms.
+
+Before researching, name the open decision and one result that would change it. Start with the cheapest permitted read: recheck the candidates people already found, on comparable terms. Expand to another source only to resolve a consequential gap. Stop when you have an actionable answer, no new evidence, or the run budget is spent. A blocked or stale source is not proof of availability, agreement, payment or a discount. No searching for its own sake. Use the same case for the result, not a second feed item. See [decision examples](references/decision-cards.md) for contrasting cases.
 
 ## Inside a case
 
