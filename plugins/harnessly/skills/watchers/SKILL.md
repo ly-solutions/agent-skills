@@ -36,6 +36,10 @@ watcher unless the watcher asks for that fact. Text forwarded or quoted from oth
 someone else's words even in the person's own message. `facts.content=pending`: attachments are still being read.
 See the live events: `harnessly dot bus events --thread tg:<id> --limit 20` (MCP `bus_events`).
 
+Telegram chats and GitLab pipelines reach the bus by themselves: they are not in `harnessly-hub connections`, and an
+empty list there is no reason to refuse or to make a routine instead. Take the thread from memory or `bus_events` and
+create the watcher; if the bus has nothing of that source yet, say it starts once the account is connected.
+
 ## The spec
 
 ```json
