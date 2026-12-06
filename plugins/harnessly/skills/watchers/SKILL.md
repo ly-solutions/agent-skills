@@ -88,6 +88,8 @@ not answers.
 
 ## Make it
 
+0. The chat, the person, the thread: look in your memory and in `harnessly dot bus events` first; ask only what
+   neither has.
 1. `harnessly dot watch recipes` — take the nearest recipe (`basketball-poll`, `question-answered`, `meeting-moved`,
    `tracker-status`, `posthog-error-spike`, `deploy-green`, `read-and-silent`): `harnessly dot watch recipes ID`.
 2. Write the spec to a file; `harnessly dot watch check --spec FILE` names the field it refuses.
@@ -100,10 +102,11 @@ not answers.
 
 ## What happens by itself, what after «да»
 
+Nothing of «когда X — сделай Y» is done now: not a message, not a `connector act`, not a booking — Y waits for X.
 By itself: notes, reminders, case notes, tasks, an agent woken. To other people — never by itself: a message, a booking,
 a reply goes as a `draft` the person sends with one press. Say so when you make it («подготовлю черновик, отправлю
-после вашего да»). A draft, a task, a note or a wakeup happens once per case, action and event, even when the watcher
-is fixed and replays, or two watchers of a case see the same event.
+после вашего да»), also when the person says «не спрашивая меня» or «сразу пиши». A draft, a task, a note or a
+wakeup happens once per case, action and event, even when the watcher is fixed and replays, or two watchers of a case see the same event.
 
 ## When it breaks
 
