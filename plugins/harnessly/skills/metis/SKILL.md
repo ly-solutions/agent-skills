@@ -99,6 +99,9 @@ The first line of the event says who wrote it. There are three authors, and each
   - «**мы решили**…» is a decision (state layer): write it into its case, quiet;
   - an **answer to somebody** may close somebody else's thing: if it answers a question or a request that a case or an
     earlier message holds, close that case (`--watch-done`) and say in a line what it closed;
+    their own word that it is done («отправил на почту», «готово», «сделал») is enough: they are the authority on
+    their own deed, so do not look for proof in the mail or in a file and do not leave the case open «не проверено»;
+    but «пока нет», «завтра», «на 80%» and an answer about another thing do not close it;
   - a **request to Metis** («напомни…», «не пиши мне про…», «следи за…») is an instruction: a reminder, a case or a rule
     (`--rule-title`), as the person asked;
   - noise of their own («ок», a sticker, a thanks) is quiet.
