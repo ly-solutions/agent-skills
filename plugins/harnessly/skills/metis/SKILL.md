@@ -91,8 +91,12 @@ The first line of the event says who wrote it. There are three authors, and each
   - a **promise** («пришлю до пятницы», «завтра отвечу») is «ты обещал»: make a case with the deadline (`--watch-kind
     case`, `--watch-wake` at the term) and say who waits; no term named — take the end of the next working day for a
     casual «скоро» and write the guess down in `--watch-notes`;
+    a term under 48 hours is a line of the feed: one `--action` with a verb («Отправь Ане макет»), `--area`, and the
+    term as `due` in `temporal`; no card is needed for the person's own message, and never close such a promise quietly;
   - a **question** to somebody is «ты ждёшь ответа»: keep it as a case that wakes when the answer should have come
     (a day for a private chat, three for a group); when the answer arrives in a later event, close it;
+    when the question names a term («до среды», «завтра»), write it as a date in the layer `temporal` (`due`, ISO) and
+    keep the case waking before it;
   - a **fact about themselves** (a plan, a trip, a place, a health or study detail, a preference) goes to knowledge, with
     the case it belongs to: «Бали с 27.12; 9 или 10.01 вылет в Сингапур на 4–5 дней; потом Москва» is one trip case with
     dates, not three feed lines; quiet unless something clashes with a meeting or a booking;
