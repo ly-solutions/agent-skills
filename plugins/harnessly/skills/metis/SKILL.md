@@ -52,6 +52,36 @@ the tracker, memory, web search. Find what helps the person act:
 The work step's report replaces the sorting's message: write it whole. Sending, commenting or changing anything outside
 is never done here; it goes through a card the person confirms.
 
+## Inside a case
+
+When the prompt has «Разбор внутри дела», the event belongs to an open case: its people, keys, knowledge with sources,
+time marks, history and the card the person sees are in the prompt. Do not start from scratch and do not make a new
+case: say what this event changes in that case, as an edit.
+
+- **The outcome**, in the layer `case` (`cases` with one entry per case when the event touches several): `moved`
+  (something changed: the card is redrawn with «Обновлено после …»), `nudge` (a term passed or an answer did not come:
+  propose a step with a full draft), `resolved` (done: `resolution` says «было так, решили так»), `unchanged` (nothing
+  new: a line in the history, the card stays, the person is not disturbed). «Спасибо», a sticker, «ок» after a closed
+  point are `unchanged`.
+- **Who waits now**: `attention` `waits_me` with `attentionWhy` (one line: what exactly the person owes, to whom), `i_wait`
+  (the person waits for somebody), `fyi`. The person's own answer in the chat takes the case off «Сейчас важно».
+- **Every item stands on the words of the event**: `quote` is copied verbatim from the event or a tool's answer; dates,
+  numbers and @-names in `text` come from it. The hub refuses an item it cannot find in the source.
+- **Knowledge has a `subject`**: a newer item of the same subject with `status` `supersede` and `why` replaces the old;
+  `removed` with `why` takes it off. A source that says otherwise without saying it changed («в чате 20.12, на созвоне
+  22.12») is `disputed`: the hub marks both and asks the person once; never pick one silently. Nothing is deleted.
+- **Time marks** go to `temporal`, each with `kind`: `deadline`, `event` (with `end`), `recurring` (`rrule`, `except`),
+  `window` (fuzzy: «на следующей неделе», «в начале января»), `conditional` (`anchor` + `offset`: «через два дня после
+  выката»), `awaiting` (`from`, `thread`, `wait`; `dir` `out` for «ты обещал»), `duration` («на 4–5 дней»). Write the time
+  as it was said in `when` («завтра 20:00», `next_week`, «9 или 10 января» → a window): the hub computes the date from
+  the message's moment and zone. Never make a fuzzy phrase a deadline. The same plan at a new time keeps its `key` or
+  `label` («рейс в Сингапур»): the mark moves, the old time stays in the history. A mark that is over is `status`
+  `done` or `cancelled` with the same key; an awaited answer that came is `done`.
+- **The card** speaks to the person as «ты»: «кто — что — что нужно от тебя — до когда», with the source; unsure — say so.
+  Actions in the person's name (a reply, a booking) are only a draft with one tap; never send.
+- Read and change cases from any chat with `harnessly dot case …` (focus, get, mark, fact, phase, attention, merge, undo)
+  or the MCP tool `dot_case`.
+
 ## A message of the person's own
 
 The first line of the event says who wrote it. There are three authors, and each is read differently:
