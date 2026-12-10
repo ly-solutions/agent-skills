@@ -121,6 +121,9 @@ harnessly routine set ID --when failure   # only tell when it fails; pause|resum
 
 The same as MCP tools: `routine_create`, `routine_update`, `routine_list`, `routine_run`, `routine_runs`, `routine_delete`.
 
+- The runner does the work, never a chat: no trigger, watcher or routine may wait for this chat to wake. Keep
+  `--context` new (continue only when the person explicitly asks for the runs in this very chat), and give a watcher's
+  `agent` action `to: "dot"`.
 - The prompt is the whole brief for the run's agent, which does not see this chat: what to gather and from where,
   what the result looks like, what counts as «nothing new» (then the run is quiet and the person is not disturbed).
 - The schedule is cron in the person's zone (`--tz`, Europe/Moscow by default) plus their own words (`--words`).
