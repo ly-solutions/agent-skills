@@ -131,8 +131,9 @@ The same as MCP tools: `routine_create`, `routine_update`, `routine_list`, `rout
   A run that fails one is a failed run; three failed runs in a row pause the routine with one notice.
 - Channels besides the run's chat: `notice` (the bell, the default), `telegram`, `messenger`, `mail`, `file` (a new
   version of `--file` every run), `doc`. `--when changed|always|failure|never` says when the person hears.
-- `--autonomy read` (default) only gathers; `draft` prepares MRs and drafts; `act` changes things but never merges,
-  deploys or writes to people.
+- `--autonomy read` (default) only gathers; `draft` prepares MRs and drafts; `act` does what the task orders. It may send a
+  message only when the task itself says what to send and to whom because the person ordered it; it never pays, merges
+  or deploys.
 - Say back in one line what you made: the name, the schedule in words, the next start, where the result goes.
 
 ## The look of harnessly
